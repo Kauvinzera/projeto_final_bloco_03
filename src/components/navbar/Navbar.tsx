@@ -1,0 +1,20 @@
+function Navbar() {
+return (
+    <>
+        <div className="w-full flex justify-center py-4 bg-emerald-600 text-white"> 
+            <div className="container flex justify-between text-lg mx-8"> 
+                <a className="text-2xl font-extrabold tracking-widest text-white hover:text-emerald-200 transition-all duration-300 hover:scale-110 drop-shadow-sm">
+                    SAFarma
+                </a>
+                
+                <div className='flex gap-4'>
+                    <a className="hover:underline"> Categorias </a>
+                    <a className="hover:underline"> Cadastrar Categorias</a>
+                </div>
+            </div>
+        </div>
+    </>
+)
+}
+
+export default Navbar
