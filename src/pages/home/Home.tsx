@@ -1,3 +1,6 @@
+import { Link } from "react-router-dom"
+import ListaCategoria from "../../components/categoria/listacategoria/ListaCategoria"
+
 function Home() {
     return (
         //usa <> </> Pois o return identifica tudo como único, e não quebra
@@ -11,21 +14,28 @@ function Home() {
                         <p className="text-2xl"> 
                            O que desejas fazer?
                         </p>
+
                         <div className="flex gap-3">
-                          <button
+
+                        <Link to='/categorias'>
+                        <button
                             className="bg-emerald-600 text-white px-4 py-2 rounded-lg border border-emerald-200
                             font-medium transition-all duration-200 hover:bg-emerald-100 hover:shadow-md active:scale-95"
                           >
                             Categorias
                           </button>
-
-                          <button
+                        </Link>
+                          
+                        <Link to='/criarcategoria'>
+                            <button
                             className="bg-emerald-600 text-white px-4 py-2 rounded-lg
                             font-medium shadow-md transition-all duration-200
                             hover:bg-emerald-700 hover:shadow-lg active:scale-95"
                           >
-                            Criar Categoria
+                            Cadastrar Categoria
                           </button>
+                        </Link>
+
                         </div>
 
                     </div>
@@ -36,6 +46,7 @@ function Home() {
                     </div>
                 </div>
             </div>
+            <ListaCategoria/>
         </>
     )
 }

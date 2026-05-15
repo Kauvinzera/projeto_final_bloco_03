@@ -10,8 +10,8 @@ return (
                 </Link>
                 
                 <div className='flex gap-4'>
-                    <a className="hover:underline"> Categorias </a>
-                    <a className="hover:underline"> Cadastrar Categorias</a>
+                    <Link to="/categorias" className="hover:underline">Categorias</Link>
+                    <Link to="/criarcategoria" className="hover:underline">Cadastrar Categoria</Link>
                 </div>
             </div>
         </div>
