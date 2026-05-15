@@ -7,10 +7,12 @@ import ListaCategoria from './components/categoria/listacategoria/ListaCategoria
 import FormCategoria from './components/categoria/formcategoria/FormCaregoria'
 import VisualizarCategoria from './components/categoria/visualizarcategoria/VisualizarCategoria'
 import DeletarCategoria from './components/categoria/deletarcategoria/DeletarCategoria'
+import { ToastContainer } from 'react-toastify'
 
 function App() {
   return (
     <>
+    <ToastContainer />
       <BrowserRouter>
       <div className="flex flex-col min-h-screen">
         <Navbar/>

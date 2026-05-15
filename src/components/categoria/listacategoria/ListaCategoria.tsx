@@ -3,6 +3,7 @@ import type Categoria from "../../../models/Categoria"
 import CardCategoria from "../cardcategoria/CardCategoria"
 import { SyncLoader } from "react-spinners"
 import { buscar } from "../../../services/Service"
+import { ToastAlerta } from "../../../utils/ToastAlerta"
 
 function ListaCategoria() {
 
@@ -18,7 +19,7 @@ function ListaCategoria() {
             await buscar('/categorias', setCategoria)
             console.log("DADOS:", categorias);
         } catch (error) {
-            alert("Erro na busca por postagens")
+            ToastAlerta("Erro na busca por postagens", "erro")
         } finally {
             setIsLoading(false)
         }

@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { ClipLoader } from "react-spinners";
 import type Categoria from "../../../models/Categoria";
 import { buscar, deletar } from "../../../services/Service";
+import { ToastAlerta } from "../../../utils/ToastAlerta";
 
 function DeletarCategoria() {
   const navigate = useNavigate();
@@ -19,7 +20,7 @@ function DeletarCategoria() {
         setLoading(false);
       });
     } catch (error) {
-      alert("Erro ao buscar categoria");
+      ToastAlerta("Erro ao buscar categoria", "erro");
       setLoading(false);
     }
   }
@@ -39,10 +40,10 @@ function DeletarCategoria() {
 
     try {
       await deletar(`/categorias/${id}`);
-      alert("Categoria deletada com sucesso!");
+      ToastAlerta("Categoria deletada com sucesso!", "sucesso");
       navigate("/categorias");
     } catch (error) {
-      alert("Erro ao deletar categoria.");
+      ToastAlerta("Erro ao deletar categoria.", "erro");
       setIsDeleting(false);
     }
   }

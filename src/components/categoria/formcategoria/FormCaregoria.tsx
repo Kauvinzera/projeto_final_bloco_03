@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import type Categoria from "../../../models/Categoria";
 import { criar, atualizar, buscar } from "../../../services/Service";
 import { useNavigate, useParams } from "react-router-dom";
+import { ToastAlerta } from "../../../utils/ToastAlerta";
 
 interface FormCategoriaProps {
   categoriaInicial?: Categoria;
@@ -44,12 +45,12 @@ function FormCategoria({ categoriaInicial, onSucesso }: FormCategoriaProps) {
   try {
     if (id) {
       await atualizar(`/categorias/${id}`, categoria, () => {});
-      alert("Categoria atualizada com sucesso!");
+      ToastAlerta("Categoria atualizada com sucesso!", "info");
       navigate("/")
 
     } else {
       await criar("/categorias", categoria, () => {});
-      alert("Categoria criada com sucesso!");
+      ToastAlerta("Categoria criada com sucesso!", "sucesso");
     }
 
     if (onSucesso) onSucesso();
@@ -63,7 +64,7 @@ function FormCategoria({ categoriaInicial, onSucesso }: FormCategoriaProps) {
 
   } catch (error) {
     console.log(error);
-    alert("Erro ao salvar categoria");
+    ToastAlerta("Erro ao salvar categoria", "erro");
   }
 }
 
